@@ -1,0 +1,600 @@
+/* ==========================================================
+   2. style.css – Sidens layout, sektion for sektion (mobile first)
+   Hver regel står kun ÉT sted. Mobil øverst i hver sektion,
+   alle desktop-regler (≥768px) samlet i blokken nederst.
+   - 2.1 Header + navigation
+   - 2.2 Hero
+   - 2.3 Section 2: Om Vokst
+   - 2.4 Section 3: Planter
+   - 2.5 Section 4: Events (kort + prikker)
+   - 2.6 Section 5: Menukort
+   - 2.7 Section 6: Instagram
+   - 2.8 Footer + nyhedsbrev
+   - 2.9 Desktop (≥768px), sektion for sektion
+   Alle størrelser og farver hentes fra variablerne i global.css
+   ========================================================== */
+
+html {
+  scroll-padding-top: 90px;
+} /* overskrifter skjules ikke bag den sticky navbar */
+
+/* ---------- 2.1 HEADER ---------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-block: var(--space-m);
+  background-color: var(--vokst-creme);
+}
+.burger {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 32px;
+  height: 22px;
+  background: none;
+  border: 0;
+}
+.burger .line {
+  display: block;
+  height: 2px;
+  background-color: var(--vokst-rod);
+}
+.main-nav {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-m);
+  background-color: var(--vokst-creme);
+}
+.main-nav a {
+  color: var(--vokst-rod);
+  font-weight: 300;
+}
+
+/* ---------- 2.2 HERO ---------- */
+.herounit {
+  --hero-gap: 24px; /* luft mellem overskrift, illustration, tagline og knapper */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--hero-gap);
+  text-align: center;
+  background: url("../webp_vokst/herobilledevokst.webp") center / cover no-repeat;
+}
+.herounit h1,
+.hero-tagline {
+  margin-bottom: 0;
+}
+.hero-buttons {
+  display: flex;
+  flex-direction: column-reverse; /* mobil: Caféen øverst som i Figma */
+  align-items: center;
+  gap: calc(var(--space-m) * 1.5);
+}
+
+/* Roterende tekst i heroen (animationen står i animations.css 3.10) */
+.rotating-text {
+  display: block;
+  height: 1.3em;
+  overflow: hidden;
+  line-height: 1.3;
+} /* skrift arves fra forælderen */
+.rotating-text__list {
+  display: flex;
+  flex-direction: column;
+}
+.rotating-text__list span {
+  height: 1.3em;
+}
+
+/* ---------- 2.3 SECTION 2: OM VOKST ---------- */
+.section2 {
+  align-items: center;
+}
+.section2-img {
+  width: 100%;
+}
+/* Stempel i nederste højre hjørne af billedet */
+.section2-col1 {
+  position: relative;
+}
+.stamp {
+  --stamp-size: 90px;
+  position: absolute;
+  right: -12px;
+  bottom: -12px;
+  width: var(--stamp-size);
+  rotate: -12deg;
+  pointer-events: none;
+}
+.section2-col2 .btn-primary {
+  margin-top: var(--space-m);
+}
+.kaffekopper-illustrationer {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: var(--space-xl);
+  margin-top: var(--space-l);
+}
+.kaffekopper-illustrationer img {
+  width: 22%;
+}
+
+/* ---------- 2.4 SECTION 3: PLANTER ---------- */
+.section3 {
+  text-align: center;
+}
+.section3 h2 {
+  margin-bottom: var(--space-l);
+  color: var(--vokst-rod);
+} /* luft op til den lille tekst under */
+.planteillustrationer-grid {
+  margin-block: var(--space-xl) calc(var(--space-xl) + var(--space-m));
+} /* planterne står lidt for sig selv */
+.plant-svg img {
+  max-width: calc(70% * var(--plant-scale, 1));
+  margin-inline: auto;
+}
+.plant-svg h3 {
+  margin-top: var(--space-m);
+}
+.section3 .btn-tertiary {
+  margin-top: var(--space-m);
+} /* knappen længere nede */
+/* Størrelsesknap pr. plante (1 = normal) */
+.plant-svg:nth-child(1) {
+  --plant-scale: 1;
+} /* kaktus */
+.plant-svg:nth-child(2) {
+  --plant-scale: 0.9;
+} /* sukkulent */
+.plant-svg:nth-child(3) {
+  --plant-scale: 1;
+} /* krydderurt */
+.plant-svg:nth-child(4) {
+  --plant-scale: 1;
+} /* indendørs */
+
+/* ---------- 2.5 SECTION 4: EVENTS ---------- */
+.section4 {
+  background-color: var(--vokst-sand-30);
+}
+.events-header {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-m);
+  margin-bottom: var(--space-xl);
+} /* samme luft over kortene som under dem (som ved planterne) */
+
+/* Kortene scroller sidelæns (mobil + desktop). Prikkerne laves af script.js */
+.events-scroll {
+  display: flex;
+  gap: var(--space-m); /* afstand mellem kortene */
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none; /* Firefox */
+}
+.events-scroll::-webkit-scrollbar {
+  display: none;
+} /* Chrome/Safari */
+
+/* Kortet: billede øverst, fane med dato/tid/titel under. Ved hover vokser fanen opad,
+   og teksten + Tilmeld-knappen kommer frem under titlen (glidet står i animations.css) */
+.event-card {
+  --strip-h: 11rem; /* fanens højde i standardtilstand */
+  position: relative;
+  flex: 0 0 72%;
+  height: 32rem; /* billedet fylder højden minus fanen (--strip-h) */
+  overflow: hidden;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  background-color: var(--vokst-creme);
+}
+.event-card__media {
+  position: absolute;
+  inset: 0 0 var(--strip-h) 0;
+  overflow: hidden;
+}
+.event-card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.event-card__text {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  min-height: var(--strip-h);
+  padding: var(--space-m) calc(var(--space-m) * 1.5) calc(var(--space-m) * 1.5); /* luft mellem tekst/knap og kortets kant (mobil) */
+  background-color: var(--vokst-creme);
+}
+.event-card__text h3 {
+  margin: 0;
+  font-size: 24px;
+}
+.event-card__tid {
+  margin: 0 0 var(--space-s);
+  font-size: 14px;
+  font-weight: 600;
+}
+.event-card__text h4 {
+  margin: 0;
+  font-size: 20px;
+  color: var(--vokst-rod);
+}
+
+.event-card__more {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+} /* lukket */
+.event-card:hover .event-card__more,
+.event-card:focus-within .event-card__more {
+  grid-template-rows: 1fr;
+  visibility: visible;
+} /* åben */
+.event-card__more > div {
+  overflow: hidden;
+}
+.event-card__more p {
+  margin: var(--space-s) 0 0;
+  font-size: 14px;
+}
+.event-card__more .btn-primary {
+  margin-top: var(--space-m);
+}
+
+/* Touch-skærme har ikke hover: al tekst står under billedet */
+@media (hover: none) {
+  .event-card {
+    height: auto;
+  }
+  .event-card__media {
+    position: static;
+  }
+  .event-card__media img {
+    height: auto;
+    aspect-ratio: 4 / 3;
+  }
+  .event-card__text {
+    position: static;
+  }
+  .event-card__more {
+    grid-template-rows: 1fr;
+    visibility: visible;
+  }
+}
+
+.events-dots {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-m);
+  margin: calc(var(--space-xl) + var(--space-l)) 0 0;
+} /* prikkerne står for sig selv, langt under kortene */
+.dot {
+  position: relative;
+  width: 12px;
+  height: 12px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background-color: var(--vokst-sand);
+}
+.dot::after {
+  content: "";
+  position: absolute;
+  inset: -10px;
+} /* større klikflade */
+.dot.is-active {
+  background-color: var(--vokst-rod);
+  transform: scale(1.6);
+}
+
+/* ---------- 2.6 SECTION 5: MENUKORT ---------- */
+/* clip: menukortet glider ind fra siden uden at give vandret scroll på siden */
+.section5 {
+  overflow-x: clip;
+}
+.section5 img {
+  width: 100%;
+}
+
+/* ---------- 2.7 SECTION 6: INSTAGRAM ---------- */
+.section6 h2 {
+  margin-bottom: var(--space-l);
+}
+.insta-follow {
+  display: block;
+  width: fit-content;
+  margin-inline: auto;
+} /* "Følg os her" på mobil og desktop */
+
+/* Mobil: kortene står lodret under hinanden (block), samme størrelse som før (halv bredde).
+   Vil du have dem i fuld bredde, så sæt --insta-card-w til 100% */
+.insta-grid {
+  display: block;
+  margin: 0 auto var(--space-l);
+} /* centreret, mens h2 står til venstre */
+.insta-card-easein {
+  --insta-card-w: calc(50% - var(--grid-gap) / 2);
+  position: relative;
+  display: block;
+  width: var(--insta-card-w);
+  margin: 0 auto var(--space-m);
+  overflow: hidden;
+}
+.insta-card-easein img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+
+.insta-card__frame {
+  --cal-circle: 24px;
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px 8px;
+  font-size: 11px;
+  background-color: var(--vokst-creme);
+  color: var(--vokst-rod);
+}
+.insta-card__handle,
+.insta-card__view {
+  font-weight: var(--btn-font-weight);
+}
+.insta-card__view {
+  display: flex;
+  align-items: center;
+  gap: var(--space-s);
+}
+
+/* ---------- 2.8 FOOTER + NYHEDSBREV ---------- */
+.footer {
+  padding-block: var(--section-space);
+  background-color: var(--vokst-sand);
+}
+.footer a {
+  display: block;
+}
+.footer a:hover {
+  color: var(--vokst-rod);
+  text-decoration: underline;
+}
+
+.footer-top {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-l);
+} /* z-index: formularen ligger over logoet */
+.footer-info {
+  display: grid;
+  gap: var(--space-m);
+}
+.newsletter {
+  max-width: 520px;
+}
+
+/* Felt til venstre, firkantet knap til højre. Feltet og knappen har samme højde */
+.newsletter-form {
+  --field-h: 64px;
+  display: flex;
+  align-items: stretch;
+}
+.newsletter-form input {
+  flex: 1;
+  min-width: 0;
+  height: var(--field-h);
+  padding: 0 var(--space-m);
+  font: inherit;
+  font-weight: 600;
+  background-color: var(--color-white);
+  border: 1px solid var(--pottemuldbrun-800);
+  outline: none;
+}
+.newsletter-form input::placeholder {
+  color: var(--vokst-rod);
+  opacity: 1;
+}
+.newsletter-form input:focus {
+  border-color: var(--vokst-sand);
+}
+.newsletter-form button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--field-h);
+  height: var(--field-h);
+  margin-left: -1px;
+  padding: 0;
+  background-color: var(--color-white);
+  border: 1px solid var(--pottemuldbrun-800);
+}
+.newsletter-form svg {
+  width: 28px;
+  height: 28px;
+  fill: none;
+  stroke: var(--vokst-rod);
+  stroke-width: 1.5;
+}
+.newsletter-form button:hover,
+.newsletter-form button:focus-visible {
+  background-color: var(--vokst-rod);
+  border-color: var(--vokst-rod);
+}
+.newsletter-form button:hover svg,
+.newsletter-form button:focus-visible svg {
+  stroke: var(--color-white);
+}
+.icon-check {
+  display: none;
+}
+.newsletter-form.is-sent .icon-arrow {
+  display: none;
+}
+.newsletter-form.is-sent .icon-check {
+  display: block;
+}
+
+.footer-logo {
+  width: 100%;
+  margin-top: var(--space-xl);
+}
+.footer-copy {
+  margin: 0;
+  text-align: right;
+  font-size: 12px;
+}
+
+/* ==========================================================
+   2.9 DESKTOP (≥768px)
+   ========================================================== */
+@media (min-width: 768px) {
+  /* Login kode */
+  .password-frame {
+    padding: 30px;
+    border-radius: 24px;
+  }
+
+  .password-popup {
+    padding: 65px 40px;
+    border-radius: 20px;
+  }
+
+  .password-popup input,
+  .password-popup button {
+    padding: 20px 24px;
+  }
+  /* 2.1 Header */
+  .burger {
+    display: none;
+  }
+  .main-nav {
+    position: static;
+    flex-direction: row;
+    gap: var(--space-l);
+    background: none;
+  }
+
+  /* 2.2 Hero: knapperne ved siden af hinanden */
+  .herounit {
+    --hero-gap: 32px;
+  }
+  .hero-buttons {
+    flex-direction: row;
+    justify-content: center;
+    width: fit-content;
+    margin-inline: auto;
+    gap: var(--space-xl);
+  }
+
+  /* 2.3 Om Vokst: billede og h2 starter i samme højde. Små kopper, centreret */
+  .section2 {
+    align-items: start;
+  }
+  .stamp {
+    --stamp-size: 140px;
+    right: -24px;
+    bottom: -24px;
+  }
+  .kaffekopper-illustrationer {
+    gap: var(--space-l);
+  }
+  .kaffekopper-illustrationer img {
+    width: clamp(48px, 14%, 90px);
+  }
+
+  /* 2.4 Planter: samme højde, bunden flugter, navnene på linje. Smal række = mindre afstand */
+  .planteillustrationer-grid {
+    align-items: end;
+    gap: var(--space-m);
+    max-width: 900px;
+    margin-inline: auto;
+  }
+  .plant-svg {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+  }
+  .plant-svg img {
+    width: 100%;
+    max-width: none;
+    height: calc(200px * var(--plant-scale, 1));
+    object-fit: contain;
+    object-position: bottom;
+  }
+
+  /* 2.5 Events */
+  .events-header {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .events-scroll {
+    gap: var(--space-xl);
+  }
+  .event-card {
+    --strip-h: 10rem;
+    flex: 0 0 min(32%, 400px);
+    height: 30rem;
+  }
+  .event-card__text {
+    padding-inline: calc(var(--space-l) + var(--space-s));
+    padding-bottom: calc(var(--space-l) + var(--space-s));
+  } /* luft mellem tekst og kant */
+
+  /* 2.7 Instagram: 4 i række, centreret. Overskriften står til venstre ved samme kant som "Kommende events" */
+  .insta-grid {
+    display: grid;
+    max-width: var(--max-width);
+    gap: var(--space-xl);
+    margin-inline: auto;
+  }
+  /* Knappen til højre, så den flugter med kanten af sidste billede (gitteret er max --max-width bredt og centreret) */
+  .insta-follow {
+    margin-left: auto;
+    margin-right: calc((100% - min(100%, var(--max-width))) / 2);
+  }
+  .insta-card-easein {
+    width: auto;
+    margin: 0;
+  }
+  .insta-card__frame {
+    --cal-circle: 40px;
+    padding: var(--space-s) var(--space-m);
+    font-size: inherit;
+  }
+
+  /* 2.8 Footer: nyhedsbrev til venstre, de tre kolonner til højre. Logoet løftes op ved siden af formularen */
+  .footer-top {
+    grid-template-columns: minmax(0, 520px) auto;
+    justify-content: space-between;
+    align-items: start;
+  }
+  .footer-info {
+    display: flex;
+    gap: var(--space-xl);
+  }
+  .footer-logo {
+    margin-top: -7vw;
+  }
+}

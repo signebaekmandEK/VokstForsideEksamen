@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="da">
+
+<head>
+    <meta name="robots" content="noindex">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vokst V.2</title>
+
+    <!-- Favicon -->
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+
+    <!-- Fonts (Barlow 200 + 300 er tilføjet, da h3/h4 bruger dem) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Barlow:wght@200;300;400;500;600;700&family=Libre+Bodoni:ital,wght@0,400..700;1,400..700&display=swap"
+        rel="stylesheet">
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animations.css">
+
+</head>
+
+<body>
+    <!-- login-->
+    <div class="password-overlay" id="passwordOverlay">
+
+        <div class="password-frame">
+
+            <div class="password-popup">
+
+                <h2>Velkommen til Vokst</h2>
+
+                <p>
+                    Indtast adgangskoden for at besøge websitet.
+                </p>
+
+                <input type="password" id="password" placeholder="Adgangskode">
+
+                <button onclick="checkPassword()">
+                    Fortsæt
+                </button>
+
+                <p id="errorMessage"></p>
+
+            </div>
+
+        </div>
+
+    </div>
+    <!-- ================= HEADER ================= -->
+    <header class="site-header">
+        <a href="index.html" class="logo">
+            <img src="vokstlogo.svg" alt="Vokst">
+        </a>
+
+        <button class="burger" type="button" aria-label="Åbn menu" aria-expanded="false" aria-controls="main-nav">
+            <span class="line"></span>
+            <span class="line"></span>
+            <span class="line"></span>
+        </button>
+
+        <nav class="main-nav" id="main-nav" aria-label="Hovedmenu">
+            <a href="#om-vokst">om vokst</a>
+            <a href="#planter">planter</a>
+            <a href="#menu">menu</a>
+            <a href="#events">events</a>
+            <a href="#kontakt">kontakt</a>
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- ================= HERO ================= -->
+        <!-- Baggrundsbilledet sættes i CSS (.herounit { background: url(...) }) -->
+        <section class="herounit">
+            <h1>Søborg</h1>
+
+            <img class="hero-img" src="vokst_hero_grafik.svg" alt="Illustration af Vokst butik">
+
+            <p class="hero-tagline">
+                <span class="visually-hidden">Planter, kaffe og events</span>
+                <!-- Roterende tekst: samme teknik som i headeren (animations.css 3.10) -->
+                <span class="rotating-text" aria-hidden="true">
+                    <span class="rotating-text__list">
+                        <span>PLANTER</span>
+                        <span>EVENTS</span>
+                        <span>KAFFE</span>
+                        <span>PLANTER</span>
+                    </span>
+                </span>
+            </p>
+
+            <div class="hero-buttons">
+                <a href="#planter" class="btn-primary-plante">Planteudvalg</a>
+                <a href="#menu" class="btn-secondary-cafe">Caféen</a>
+            </div>
+        </section>
+
+        <!-- ================= SECTION 2: OM VOKST ================= -->
+        <section class="section2 grid" id="om-vokst">
+
+            <div class="section2-col1 col-12 col-md-5">
+                <img class="section2-img" src="webp_vokst/hvemervikristofferogfam.webp"
+                    alt="Ejerne af Vokst blandt planter i butikken">
+
+                <!-- Stempel i hjørnet: "stemples" på billedet, når man scroller hertil (animations.css 3.13) -->
+                <img class="stamp" src="stempel.svg" alt="" aria-hidden="true">
+            </div>
+
+            <div class="section2-col2 col-12 col-md-7">
+                <h2>Et sted for det, der vokser.</h2>
+                <p>Vi tror på langsomhed, på håndværk og på det levende. En kop kaffe, et grønt åndehul — og en
+                    påmindelse om at vækst ikke handler om hastighed, men om retning.</p>
+                <p>Vokst er et grønt og hyggeligt sted i Dyssegård, hvor du kan komme ind, få inspiration, købe
+                    planter
+                    og tage en kaffe med på vejen eller nyde rundt i butikken, mens du suger atmosfæren til dig.</p>
+                <p>Det er ikke en traditionel plantebutik — det er et rum, hvor oplevelsen er lige så vigtig som
+                    produkterne. Kom som du er, gå gladere hjem.</p>
+
+                <a href="#" class="btn-primary">Mere om os</a>
+
+                <div class="kaffekopper-illustrationer">
+                    <img class="section-svg1" src="kop.svg" alt="Illustration af en kop">
+                    <img class="section-svg2" src="pottemuldpose.svg" alt="Illustration af en pottemuldspose">
+                    <img class="section-svg3" src="togokaffe.svg" alt="Illustration af en takeaway-kop">
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= SECTION 3: PLANTER ================= -->
+        <section class="section3" id="planter">
+
+            <h2>Vores mest populære planter</h2>
+            <p class="section3-indledendetekst">Et lille udpluk af vores sortiment.<br>
+                Kom forbi butikken og se hele udvalget.</p>
+
+            <div class="planteillustrationer-grid grid">
+                <div class="plant-svg col-12 col-md-3">
+                    <img src="kaktus.svg" alt="Illustration af en kaktus">
+                    <h3>Kaktus</h3>
+                </div>
+                <div class="plant-svg col-12 col-md-3">
+                    <img src="sukkulent.svg" alt="Illustration af en sukkulent">
+                    <h3>Sukkulent</h3>
+                </div>
+                <div class="plant-svg col-12 col-md-3">
+                    <img src="krydderurt.svg" alt="Illustration af en krydderurt">
+                    <h3>Krydderurt</h3>
+                </div>
+                <div class="plant-svg col-12 col-md-3">
+                    <img src="indendors.svg" alt="Illustration af en indendørs plante">
+                    <h3>Indendørs</h3>
+                </div>
+            </div>
+
+            <p>Har du flere spørgsmål til planter, pasning osv.
+                kan du altid få gode råd i butikken.</p>
+            <a href="#" class="btn-tertiary">Læs mere</a>
+        </section>
+
+        <!-- ================= SECTION 4: EVENTS ================= -->
+        <section class="section4" id="events">
+
+            <div class="events-header">
+                <h2 class="event-title">Kommende events</h2>
+
+                <a href="#" class="calendar-btn">
+                    <span class="calendar-btn__text">Se hele kalenderen</span>
+                    <span class="calendar-btn__circle" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M4 12h16M14 6l6 6-6 6" />
+                        </svg>
+                    </span>
+                </a>
+            </div>
+
+            <div class="events-scroll">
+                <article class="event-card" tabindex="0">
+                    <div class="event-card__media">
+                        <img src="webp_vokst/1.socialrun.webp" alt="Deltagere til Vokst social run">
+                    </div>
+                    <div class="event-card__text">
+                        <h3><time datetime="2026-11-22">Søndag 22. november</time></h3>
+                        <p class="event-card__tid">9.30 – 10.30</p>
+                        <h4>Vokst social run</h4>
+                        <div class="event-card__more">
+                            <div>
+                                <p>November er over os, men det skal ikke holde os fra at komme ud og få lidt frisk
+                                    luft
+                                    og kilometer i benene. Fælles løbeklub – klæd dig på efter vejret. Der er plads
+                                    til
+                                    alle, uanset tempo og erfaring. Vi slutter af med hyggeligt samvær hos Vokst.
+                                </p>
+                                <p class="event-card__facts"><strong>Distance:</strong> 5 km</p>
+                                <p class="event-card__facts"><strong>Info:</strong> Der serveres én bolle &amp; kop
+                                    kaffe til morgenmad.</p>
+                                <a href="#" class="btn-primary">Tilmeld</a>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="event-card" tabindex="0">
+                    <div class="event-card__media">
+                        <img src="webp_vokst/2.stiklinger.webp" alt="Hænder der arbejder med stiklinger">
+                    </div>
+                    <div class="event-card__text">
+                        <h3><time datetime="2026-11-23">Mandag 23. november</time></h3>
+                        <p class="event-card__tid">16.30 – 18.00</p>
+                        <h4>Vi laver stiklinger igen</h4>
+                        <div class="event-card__more">
+                            <div>
+                                <p>Mandag finder vi jord og små planter frem igen. Børnene kan prøve kræfter med
+                                    stiklinger og lære, hvordan man formerer sine planter. Vi sørger for
+                                    materialerne og
+                                    en hyggelig eftermiddag med plads til at være kreativ.</p>
+                                <a href="#" class="btn-primary">Tilmeld</a>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="event-card" tabindex="0">
+                    <div class="event-card__media">
+                        <img src="webp_vokst/3.juletamtam.webp" alt="Adventsdekorationer af gran og pynt">
+                    </div>
+                    <div class="event-card__text">
+                        <h3><time datetime="2026-11-29">Søndag 29. november</time></h3>
+                        <p class="event-card__tid">9.30 – 12.00</p>
+                        <h4>Advents-dekorationer</h4>
+                        <div class="event-card__more">
+                            <div>
+                                <p>Vi faciliterer med samvær, gran, julekugler og andet pynt til dekorationerne. Kom
+                                    og
+                                    vær med til en kreativ og hyggelig stund, hvor vi sammen får julestemningen
+                                    frem. Vi
+                                    sørger for materialerne, så du kan fokusere på at skabe din egen dekoration.</p>
+                                <p class="event-card__facts"><strong>Info:</strong> Æbleskiver &amp; varm kakao til
+                                    75
+                                    kr.</p>
+                                <a href="#" class="btn-primary">Tilmeld</a>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="event-card" tabindex="0">
+                    <div class="event-card__media">
+                        <img src="webp_vokst/1.socialrun.webp" alt="Deltagere til Vokst juleedition social run">
+                    </div>
+                    <div class="event-card__text">
+                        <h3><time datetime="2026-12-01">Tirsdag 1. december</time></h3>
+                        <p class="event-card__tid">16.30 – 17.30</p>
+                        <h4>Juleedition Social run</h4>
+                        <div class="event-card__more">
+                            <div>
+                                <p>I anledning af 1. december løber vi julen i møde. Fælles løbeklub – klæd dig på
+                                    efter
+                                    vejret. Der er plads til alle, uanset tempo og erfaring. Vi slutter af med lidt
+                                    julehygge hos Vokst.</p>
+                                <p class="event-card__facts"><strong>Distance:</strong> 5 km</p>
+                                <p class="event-card__facts"><strong>Info:</strong> Der serveres én bolle &amp; kop
+                                    kaffe til morgenmad.</p>
+                                <a href="#" class="btn-primary">Tilmeld</a>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- ================= SECTION 5: MENUKORT ================= -->
+        <section class="section5" id="menu">
+            <img src="MENUKORTAUTO.svg" alt="Menukort fra Vokst med drikke og bagværk">
+        </section>
+
+        <!-- ================= SECTION 6: INSTAGRAM ================= -->
+        <section class="section6" id="instahighlights">
+
+            <h2>Instagram highlights</h2>
+
+            <div class="insta-grid grid">
+                <a href="https://www.instagram.com/vokst.kbh?utm_source=ig_web_button_share_sheet&hvrq=ZDNlZDc0MzIxNw=="
+                    class="insta-card-easein col-6 col-md-3" target="_blank" rel="noopener"
+                    aria-label="Se Vokst på Instagram (åbner i nyt vindue)">
+                    <img src="webp_vokst/3.instafoto.webp" alt="Caféens disk">
+                    <span class="insta-card__frame">
+                        <span class="insta-card__handle">@vokst.kbh</span>
+                        <span class="insta-card__view">View
+                            <span class="insta-card__circle" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+                                    stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M4 12h16M14 6l6 6-6 6" />
+                                </svg>
+                            </span>
+                        </span>
+                    </span>
+                </a>
+                <a href="https://www.instagram.com/vokst.kbh?utm_source=ig_web_button_share_sheet&hvrq=ZDNlZDc0MzIxNw=="
+                    class="insta-card-easein col-6 col-md-3" target="_blank" rel="noopener"
+                    aria-label="Se Vokst på Instagram (åbner i nyt vindue)">
+                    <img src="webp_vokst/4.instafoto.webp" alt="Plante">
+                    <span class="insta-card__frame">
+                        <span class="insta-card__handle">@vokst.kbh</span>
+                        <span class="insta-card__view">View
+                            <span class="insta-card__circle" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+                                    stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M4 12h16M14 6l6 6-6 6" />
+                                </svg>
+                            </span>
+                        </span>
+                    </span>
+                </a>
+                <a href="https://www.instagram.com/vokst.kbh?utm_source=ig_web_button_share_sheet&hvrq=ZDNlZDc0MzIxNw=="
+                    class="insta-card-easein col-6 col-md-3" target="_blank" rel="noopener"
+                    aria-label="Se Vokst på Instagram (åbner i nyt vindue)">
+                    <img src="webp_vokst/2.instafoto.webp" alt="Social run">
+                    <span class="insta-card__frame">
+                        <span class="insta-card__handle">@vokst.kbh</span>
+                        <span class="insta-card__view">View
+                            <span class="insta-card__circle" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+                                    stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M4 12h16M14 6l6 6-6 6" />
+                                </svg>
+                            </span>
+                        </span>
+                    </span>
+                </a>
+                <a href="https://www.instagram.com/vokst.kbh?utm_source=ig_web_button_share_sheet&hvrq=ZDNlZDc0MzIxNw=="
+                    class="insta-card-easein col-6 col-md-3" target="_blank" rel="noopener"
+                    aria-label="Se Vokst på Instagram (åbner i nyt vindue)">
+                    <img src="webp_vokst/1.instafoto.webp" alt="Kristoffer">
+                    <span class="insta-card__frame">
+                        <span class="insta-card__handle">@vokst.kbh</span>
+                        <span class="insta-card__view">View
+                            <span class="insta-card__circle" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+                                    stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M4 12h16M14 6l6 6-6 6" />
+                                </svg>
+                            </span>
+                        </span>
+                    </span>
+                </a>
+            </div>
+
+            <a href="https://www.instagram.com/vokst.kbh?utm_source=ig_web_button_share_sheet&hvrq=ZDNlZDc0MzIxNw=="
+                class="btn-primary insta-follow" target="_blank" rel="noopener">Følg os her</a>
+        </section>
+
+    </main>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="footer" id="kontakt">
+        <div class="footer-top">
+
+            <div class="newsletter">
+                <h3 class="footerh3">Få tilsendt vores events direkte i din email indbakke!</h3>
+                <form class="newsletter-form">
+                    <label for="email" class="visually-hidden">E-mail</label>
+                    <input type="email" id="email" name="email" placeholder="Email*" required>
+                    <button type="submit" aria-label="Tilmeld nyhedsbrev">
+                        <svg class="icon-arrow" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M5 12h14M13 6l6 6-6 6" />
+                        </svg>
+                        <svg class="icon-check" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M5 13l4 4L19 7" />
+                        </svg>
+                    </button>
+                </form>
+            </div>
+
+            <div class="footer-info">
+
+                <div class="footer-col1">
+                    <h3>Følg os her</h3>
+                    <a
+                        href="https://www.instagram.com/vokst.kbh?utm_source=ig_web_button_share_sheet&hvrq=ZDNlZDc0MzIxNw==">Instagram</a>
+                    <a href="https://www.facebook.com/Vokstkbh/">Facebook</a>
+                </div>
+
+                <div class="footer-col2">
+                    <h3>Kontakt</h3>
+                    <p>Søborg Hovedgade 20<br>2870 Dyssegård</p>
+                    <a href="mailto:Kristoffer@vokst.dk">Kristoffer@vokst.dk</a>
+                    <a href="tel:+4531335264">+45 31335264</a>
+                </div>
+
+                <div class="footer-col3">
+                    <h3>Åbningstider</h3>
+                    <p>Man-Fre 09:00–17:00</p>
+                    <p>Lør-Søn 09:00–15:00</p>
+                </div>
+
+            </div>
+
+        </div>
+
+        <img class="footer-logo" src="logofooter.svg" alt="Vokst">
+        <p class="footer-copy">©vokst.kbh</p>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+
+</html>

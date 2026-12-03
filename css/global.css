@@ -1,0 +1,544 @@
+/* ==========================================================
+   1. global.css – Grundopsætning. Her samles styles, som bruges på hele siden
+   - 1.1 Farve-, font-, typografi-, spacing- og billed-variabler (:root)
+   - 1.2 CSS reset og generelle styles (body, h1-h4, p, a, img)
+   - 1.3 Container og grid (.grid + .col-1…12 / .col-md-1…12)
+   - 1.4 Knapper: .btn-primary, .btn-primary-plante, .btn-secondary-cafe, .btn-tertiary
+   - 1.5 Cirkel-knap: .calendar-btn (og cirklen i Instagram-kortet)
+   Mobile first: :root = mobil, @media (min-width: 768px) = desktop
+   ========================================================== */
+
+/* ---------- Login kode ---------- */
+/* BAGGRUND / OVERLAY */
+
+.password-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  padding: 14px;
+  box-sizing: border-box;
+
+  background: rgba(28, 20, 13, 0.25);
+
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+/* YDRE RAMME */
+
+.password-frame {
+  background: #1c140d;
+
+  padding: 14px;
+  border-radius: 18px;
+
+  width: 100%;
+  max-width: 700px;
+  box-sizing: border-box;
+}
+
+/* INDRE POPUP */
+
+.password-popup {
+  background: #f8f2e6;
+
+  padding: 45px 22px;
+  border-radius: 14px;
+
+  text-align: center;
+}
+
+/* OVERSKRIFT */
+
+.password-popup h2 {
+  color: #1c140d;
+  margin-bottom: 16px;
+}
+
+/* BRØDTEKST */
+
+.password-popup p {
+  color: #1c140d;
+  margin-bottom: 24px;
+}
+
+/* INPUTFELT */
+
+.password-popup input {
+  width: 100%;
+  padding: 16px;
+
+  box-sizing: border-box;
+
+  background: transparent;
+  border: 1px solid rgba(28, 20, 13, 0.25);
+  border-radius: 12px;
+
+  font: inherit;
+  font-size: 16px;
+
+  margin-bottom: 16px;
+}
+
+/* FOKUS PÅ INPUT */
+
+.password-popup input:focus {
+  outline: 1px solid #ff0000;
+  border-color: #ff0000;
+}
+
+/* KNAP */
+
+.password-popup button {
+  width: 100%;
+  padding: 16px;
+
+  background: #ff0000;
+  color: #f8f2e6;
+
+  border: none;
+  border-radius: 12px;
+
+  font: inherit;
+  font-size: 18px;
+  font-weight: 600;
+
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.password-popup button:hover {
+  background: #1c140d;
+}
+
+/* FEJLBESKED */
+
+.password-popup #errorMessage {
+  color: #ff0000;
+  margin-top: 16px;
+  margin-bottom: 0;
+}
+
+/* ---------- 1.1 ROOT VARIABLES ---------- */
+/* 48×44 */
+body {
+  cursor:
+    url("../cursor/vandkandeuvand.svg") 1 26,
+    auto;
+}
+a:hover,
+button:hover,
+[role="button"]:hover {
+  cursor:
+    url("../cursor/vandkandemvand.svg") 1 26,
+    pointer;
+}
+
+:root {
+  /* Farver */
+  --vokst-rod: #ff0000;
+  --vokst-creme: #f8f2e6;
+  --pottemuldbrun: #291e15;
+  --pottemuldbrun-800: #1c140d;
+  --vokst-sand: #a7a08e;
+  --vokst-sand-30: #e5dcc8;
+  --color-white: #ffffff;
+  --color-text: var(--pottemuldbrun);
+  --color-secondary: var(--vokst-creme); /* sidens baggrund */
+
+  /* Fonte */
+  --diplay1: "Libre Bodoni", serif;
+  --font-h1: "Barlow", sans-serif;
+  --font-h2: "Libre Bodoni", serif;
+  --font-body: "Barlow", sans-serif;
+
+  /* Typografi – MOBIL (størrelser fra mobil-typescale, fonte som desktop) */
+  --h1-font-family: "Barlow", sans-serif;
+  --h1-font-size: 32px;
+  --h1-font-weight: 600;
+
+  --h1-tagline-size: 54px;
+
+  --h2-font-family: "Libre Bodoni", serif;
+  --h2-font-size: 36px;
+  --h2-font-style: italic;
+  --h2-font-weight: bold;
+
+  --h3-font-family: "Barlow", sans-serif;
+  --h3-font-size: 20px;
+  --h3-font-weight: 600;
+
+  --h4-font-family: "Barlow", sans-serif;
+  --h4-font-size: 16px; /* ikke i mobil-typescalen – mit bud */
+  --h4-font-weight: 600;
+
+  --p-font-family: "Barlow", sans-serif;
+  --p-font-size: 14px;
+  --p-font-weight: 500;
+
+  /* Knapper – MOBIL (12px, bold) */
+  --btn-font-size: 12px;
+  --btn-font-weight: 700;
+  --btn-pad-y: 8px;
+  --btn-pad-x: 24px;
+  --btn-gap: 10px;
+  --btn-border: 1px;
+
+  /* Cirkel-knap – MOBIL */
+  --cal-gap: 16px;
+  --cal-circle: 40px;
+
+  /* Billeder */
+  --img-logo-height: 32px;
+  --img-hero-width: 100%;
+
+  /* Spacing */
+  --space-s: 8px;
+  --space-m: 16px;
+  --space-l: 32px;
+  --space-xl: 48px;
+  --page-pad: 20px;
+  --section-space: 48px;
+  --grid-gap: 16px;
+  --max-width: 1200px;
+}
+
+/* DESKTOP – overskriver kun variablerne */
+@media (min-width: 768px) {
+  :root {
+    --h1-font-size: 42px;
+    --h1-tagline-size: 92px;
+    --h2-font-size: 54px;
+    --h3-font-size: 26px;
+    --h4-font-size: 20px;
+    --p-font-size: 16px;
+
+    --btn-font-size: 20px; /* Large button */
+    --btn-pad-y: 10px;
+    --btn-pad-x: 32px;
+
+    --cal-gap: 35px;
+    --cal-circle: 72px;
+
+    --img-logo-height: 48px;
+    --img-hero-width: 50%;
+
+    --page-pad: 48px;
+    --section-space: 96px;
+    --grid-gap: 32px;
+  }
+}
+
+/* ---------- 1.2 RESET + GENERAL STYLES ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  font-size: var(--p-font-size);
+  color: var(--color-text);
+  background-color: var(--color-secondary);
+  line-height: 1.5;
+}
+
+h1,
+h2,
+h3,
+h4,
+p {
+  margin-bottom: var(--space-m);
+}
+
+.section3-indledendetekst {
+  font-weight: var(--p-font-weight);
+}
+
+h1 {
+  font-family: var(--h1-font-family);
+  font-size: var(--h1-font-size);
+  font-weight: var(--h1-font-weight);
+  color: var(--pottemuldbrun-800);
+  line-height: 1.2;
+}
+
+.hero-tagline {
+  font-family: var(--h1-font-family);
+  font-size: var(--h1-tagline-size);
+  font-weight: var(--h1-font-weight);
+  color: var(--vokst-rod);
+  line-height: 1.2;
+}
+
+h2 {
+  font-family: var(--h2-font-family);
+  font-size: var(--h2-font-size);
+  font-style: var(--h2-font-style);
+  font-weight: var(--h2-font-weight);
+  line-height: 1.2;
+  color: var(--vokst-rod);
+}
+
+h3 {
+  font-family: var(--h3-font-family);
+  font-size: var(--h3-font-size);
+  font-weight: var(--h3-font-weight);
+  line-height: 1.2;
+}
+
+h4 {
+  font-family: var(--h4-font-family);
+  font-size: var(--h4-font-size);
+  font-weight: var(--h4-font-weight);
+  line-height: 1.2;
+}
+
+.footerh3 {
+  font-family: var(--h3-font-family);
+  font-size: var(--h2-font-size);
+  font-weight: var(--h3-font-weight);
+  line-height: 1.2;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+.logo img {
+  height: var(--img-logo-height);
+  width: auto;
+}
+.hero-img {
+  width: var(--img-hero-width);
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+button {
+  font: inherit;
+  cursor: pointer;
+}
+:focus-visible {
+  outline: 2px solid var(--vokst-rod);
+  outline-offset: 3px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ---------- 1.3 CONTAINER + GRID ---------- */
+.site-header,
+main > section,
+.footer {
+  padding-inline: var(--page-pad);
+}
+main > section {
+  padding-block: var(--section-space);
+}
+.container {
+  max-width: var(--max-width);
+  margin-inline: auto;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: var(--grid-gap);
+}
+
+/* Mobil: .col-N  |  Desktop (≥768px): .col-md-N */
+.col-1 {
+  grid-column: auto / span 1;
+}
+.col-2 {
+  grid-column: auto / span 2;
+}
+.col-3 {
+  grid-column: auto / span 3;
+}
+.col-4 {
+  grid-column: auto / span 4;
+}
+.col-5 {
+  grid-column: auto / span 5;
+}
+.col-6 {
+  grid-column: auto / span 6;
+}
+.col-7 {
+  grid-column: auto / span 7;
+}
+.col-8 {
+  grid-column: auto / span 8;
+}
+.col-9 {
+  grid-column: auto / span 9;
+}
+.col-10 {
+  grid-column: auto / span 10;
+}
+.col-11 {
+  grid-column: auto / span 11;
+}
+.col-12 {
+  grid-column: auto / span 12;
+}
+
+@media (min-width: 768px) {
+  .col-md-1 {
+    grid-column: auto / span 1;
+  }
+  .col-md-2 {
+    grid-column: auto / span 2;
+  }
+  .col-md-3 {
+    grid-column: auto / span 3;
+  }
+  .col-md-4 {
+    grid-column: auto / span 4;
+  }
+  .col-md-5 {
+    grid-column: auto / span 5;
+  }
+  .col-md-6 {
+    grid-column: auto / span 6;
+  }
+  .col-md-7 {
+    grid-column: auto / span 7;
+  }
+  .col-md-8 {
+    grid-column: auto / span 8;
+  }
+  .col-md-9 {
+    grid-column: auto / span 9;
+  }
+  .col-md-10 {
+    grid-column: auto / span 10;
+  }
+  .col-md-11 {
+    grid-column: auto / span 11;
+  }
+  .col-md-12 {
+    grid-column: auto / span 12;
+  }
+}
+
+/* ---------- 1.4 BUTTONS ---------- */
+.btn-primary,
+.btn-primary-plante,
+.btn-secondary-cafe,
+.btn-tertiary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--btn-gap);
+  padding: var(--btn-pad-y) var(--btn-pad-x);
+  font-family: var(--font-body);
+  font-size: var(--btn-font-size);
+  font-weight: var(--btn-font-weight);
+  line-height: 1.2;
+  border-radius: 0;
+  border: var(--btn-border) solid var(--btn-color);
+  background-color: var(--btn-bg);
+  color: var(--btn-color);
+  transition:
+    background-color 0.2s,
+    color 0.2s,
+    border-color 0.2s;
+}
+
+/* Hover = farverne byttes om */
+.btn-primary:hover,
+.btn-primary-plante:hover,
+.btn-secondary-cafe:hover,
+.btn-tertiary:hover {
+  background-color: var(--btn-color);
+  color: var(--btn-bg);
+}
+
+.btn-primary,
+.btn-primary-plante {
+  --btn-bg: var(--pottemuldbrun-800);
+  --btn-color: var(--color-white);
+}
+.btn-primary:hover,
+.btn-primary-plante:hover {
+  border-color: var(--pottemuldbrun-800);
+}
+
+.btn-secondary-cafe {
+  --btn-bg: var(--color-white);
+  --btn-color: var(--pottemuldbrun-800);
+}
+
+.btn-tertiary {
+  --btn-bg: var(--color-white);
+  --btn-color: var(--vokst-rod);
+}
+
+/* ---------- 1.5 CIRKEL-KNAP ("Se hele kalenderen" + View) ---------- */
+.calendar-btn {
+  display: inline-flex;
+  align-items: center; /* tekst og cirkel midt for hinanden */
+  justify-content: center;
+  gap: var(--cal-gap);
+  font-family: var(--font-body);
+  font-size: var(--btn-font-size);
+  font-weight: var(--btn-font-weight);
+  color: var(--vokst-rod);
+}
+
+.calendar-btn__circle,
+.insta-card__circle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0; /* holder cirklen rund */
+  width: var(--cal-circle);
+  height: var(--cal-circle);
+  border-radius: 50%;
+  background-color: var(--color-white);
+  border: var(--btn-border) solid var(--vokst-rod);
+  color: var(--vokst-rod); /* pilen bruger currentColor */
+  transition:
+    transform 0.25s ease,
+    background-color 0.25s,
+    color 0.25s;
+}
+
+.calendar-btn__circle svg,
+.insta-card__circle svg {
+  width: 50%;
+  height: 50%;
+}
+
+/* Hover: lidt større + udfyldt rød med hvid pil */
+.calendar-btn:hover .calendar-btn__circle,
+.calendar-btn:focus-visible .calendar-btn__circle,
+.insta-card__circle:hover {
+  transform: scale(1.15);
+  background-color: var(--vokst-rod);
+  color: var(--color-white);
+}

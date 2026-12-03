@@ -1,0 +1,362 @@
+/* ==========================================================
+   3. animations.css – Overgange og bevægelse
+   - 3.1 Burgermenu: lines → X + blød dropdown (klassen .is-open sættes af script.js)
+   - 3.2 Menu-links: hover sort
+   - 3.3 Instagram: ramme der glider op
+   - 3.4 Planter: blød svajen + vokser ved hover
+   - 3.6 Events-prikker + flueben
+   - 3.7 Billeder fader frem ved scroll, menukortet glider ind fra siden
+   - 3.8 Event-kort hopper op ved hover
+   - 3.9 Event-kort: billede zoomer, ekstra tekst glider op
+   - 3.10 Rotating text i heroen (Planter / Kaffe / Events)
+   - 3.11 Knapper vokser lidt ved hover
+   - 3.12 Kop, pottemuldspose og to-go-kop rykker ved hover
+   - 3.13 Stempel der "stemples" på billedet i Om Vokst
+   - 3.5 Reduceret bevægelse (tilgængelighed)
+   ========================================================== */
+
+/* ---------- 3.1 BURGERMENU ---------- */
+.burger .line {
+  transition:
+    transform 0.3s ease,
+    opacity 0.2s ease;
+}
+.burger[aria-expanded="true"] .line:nth-child(1) {
+  transform: translateY(10px) rotate(45deg);
+}
+.burger[aria-expanded="true"] .line:nth-child(2) {
+  opacity: 0;
+}
+.burger[aria-expanded="true"] .line:nth-child(3) {
+  transform: translateY(-10px) rotate(-45deg);
+}
+
+/* Mobil: lukket = skjult, åben = glider ned */
+.main-nav {
+  max-height: 0;
+  padding-block: 0;
+  overflow: hidden;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    max-height 0.4s ease,
+    padding 0.4s ease,
+    opacity 0.3s ease,
+    visibility 0s 0.4s;
+}
+
+.main-nav.is-open {
+  max-height: 400px;
+  padding-block: var(--space-m);
+  opacity: 1;
+  visibility: visible;
+  transition:
+    max-height 0.4s ease,
+    padding 0.4s ease,
+    opacity 0.3s ease,
+    visibility 0s;
+}
+
+/* ---------- 3.2 MENU-LINKS ---------- */
+.main-nav a {
+  transition: color 0.2s ease;
+}
+.main-nav a:hover {
+  color: var(--pottemuldbrun-800);
+}
+
+/* Desktop: menuen vises altid */
+@media (min-width: 768px) {
+  .main-nav,
+  .main-nav.is-open {
+    max-height: none;
+    padding-block: 0;
+    overflow: visible;
+    opacity: 1;
+    visibility: visible;
+  }
+}
+
+/* ---------- 3.3 INSTAGRAM ---------- */
+.insta-card__frame {
+  transform: translateY(100%);
+  transition: transform 0.35s ease;
+}
+
+.insta-card-easein:hover .insta-card__frame,
+.insta-card-easein:focus-visible .insta-card__frame {
+  transform: translateY(0);
+}
+
+/* Touch-skærme har ikke hover: vis rammen altid */
+@media (hover: none) {
+  .insta-card__frame {
+    transform: translateY(0);
+  }
+}
+
+/* ---------- 3.4 PLANTER ---------- */
+.plant-svg img {
+  transform-origin: bottom center;
+  animation: plant-sway 3.5s ease-in-out infinite;
+}
+.plant-svg:nth-child(2) img {
+  animation-duration: 4.5s;
+  animation-delay: -1s;
+}
+.plant-svg:nth-child(3) img {
+  animation-duration: 3s;
+  animation-delay: -2s;
+}
+.plant-svg:nth-child(4) img {
+  animation-duration: 4s;
+  animation-delay: -3s;
+}
+
+@keyframes plant-sway {
+  0%,
+  100% {
+    rotate: -4deg;
+  }
+  50% {
+    rotate: 4deg;
+  }
+}
+
+/* Hover: planten vokser lidt. Bruger scale (ikke transform), så den kan kombineres med svajen */
+.plant-svg img {
+  transition: scale 0.3s ease;
+}
+.plant-svg:hover img {
+  scale: 1.08;
+}
+
+/* Stregfarve skifter KUN hvis SVG'en ligger direkte i HTML (ikke i <img>) */
+.plant-svg svg * {
+  transition: stroke 0.3s ease;
+}
+.plant-svg:hover svg * {
+  stroke: var(--pottemuldbrun-800);
+}
+
+/* ---------- 3.6 EVENTS-PRIKKER + FLUEBEN ---------- */
+.dot {
+  transition:
+    transform 0.3s ease,
+    background-color 0.3s ease;
+}
+.icon-check {
+  animation: check-pop 0.3s ease;
+}
+@keyframes check-pop {
+  from {
+    transform: scale(0.5);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* ---------- 3.5 REDUCERET BEVÆGELSE ---------- */
+/* ---------- 3.7 FADE-IN VED SCROLL (klasserne sættes af script.js) ---------- */
+.reveal {
+  opacity: 0;
+  translate: 0 24px;
+  transition:
+    opacity 0.8s ease,
+    translate 0.8s ease;
+}
+.reveal-side {
+  translate: 120px 0;
+  transition-duration: 1s;
+} /* menukortet kommer fra højre */
+.reveal.is-visible {
+  opacity: 1;
+  translate: 0 0;
+}
+.plant-svg img.reveal {
+  transition:
+    opacity 0.8s ease,
+    translate 0.8s ease,
+    scale 0.3s ease;
+}
+
+/* ---------- 3.8 EVENT-KORT: HOPPER OP VED HOVER ---------- */
+/* padding/margin giver plads, så kortet ikke klippes af scroll-containeren */
+.events-scroll {
+  padding-block: var(--space-m);
+  margin-block: calc(var(--space-m) * -1);
+}
+.event-card {
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+@media (hover: hover) {
+  .event-card:hover {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: 0 12px 24px rgba(28, 20, 13, 0.15);
+  }
+}
+
+/* ---------- 3.9 EVENT-KORT: ZOOM + EKSTRA TEKST ---------- */
+.event-card img.reveal {
+  transition:
+    opacity 0.8s ease,
+    translate 0.8s ease,
+    scale 0.6s ease;
+}
+.event-card:hover img,
+.event-card:focus-within img {
+  scale: 1.08;
+}
+
+.event-card__more {
+  transition:
+    grid-template-rows 0.4s ease,
+    visibility 0.4s;
+}
+.event-card:hover .event-card__more,
+.event-card:focus-within .event-card__more {
+  grid-template-rows: 1fr;
+  visibility: visible;
+}
+
+/* ---------- 3.10 ROTATING TEXT I HEROEN ---------- */
+/* Listen er 4 ord høj og glider NED, så nyt ord kommer ovenfra: Planter → Kaffe → Events → Planter.
+   Skift tempo med de 6s (2 sek. pr. ord). Det sidste ord er en kopi af det første, så løkken er sømløs */
+.rotating-text__list {
+  animation: rotating-words 6s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+@keyframes rotating-words {
+  0%,
+  26% {
+    transform: translateY(-75%);
+  } /* Planter */
+  33%,
+  60% {
+    transform: translateY(-50%);
+  } /* Kaffe */
+  66.6%,
+  93% {
+    transform: translateY(-25%);
+  } /* Events */
+  100% {
+    transform: translateY(0);
+  } /* Planter (samme som start) */
+}
+/* ---------- 3.11 KNAPPER: VOKSER LIDT VED HOVER ---------- */
+/* Samme farveskift som i global.css + en blød størrelsesændring. Skift 1.06 for mere/mindre */
+.btn-primary,
+.btn-primary-plante,
+.btn-secondary-cafe,
+.btn-tertiary {
+  transition:
+    background-color 0.2s,
+    color 0.2s,
+    border-color 0.2s,
+    transform 0.25s ease;
+}
+.btn-primary:hover,
+.btn-primary-plante:hover,
+.btn-secondary-cafe:hover,
+.btn-tertiary:hover {
+  transform: scale(1.06);
+}
+
+/* ---------- 3.12 KAFFE-ILLUSTRATIONER RYKKER VED HOVER ---------- */
+/* Bruger rotate/scale/translate (ikke transform) og ingen transition, så det ikke ødelægger fade-in ved scroll */
+.kaffekopper-illustrationer img {
+  transform-origin: bottom center;
+}
+.section-svg1:hover,
+.section-svg3:hover {
+  animation: cup-wiggle 0.6s ease-in-out;
+}
+.section-svg2:hover {
+  animation: bag-hop 0.5s ease-out;
+}
+
+@keyframes cup-wiggle {
+  0%,
+  100% {
+    rotate: 0deg;
+    scale: 1;
+  }
+  25% {
+    rotate: -7deg;
+    scale: 1.06;
+  }
+  50% {
+    rotate: 6deg;
+    scale: 1.06;
+  }
+  75% {
+    rotate: -3deg;
+    scale: 1.03;
+  }
+}
+@keyframes bag-hop {
+  0%,
+  100% {
+    translate: 0 0;
+    rotate: 0deg;
+  }
+  40% {
+    translate: 0 -10px;
+    rotate: -3deg;
+  }
+  70% {
+    translate: 0 0;
+    rotate: 2deg;
+  }
+}
+
+/* ---------- 3.13 STEMPEL ---------- */
+/* script.js sætter .is-waiting (skjult) og skifter til .is-stamped, når billedet er i syne.
+   Stemplet kommer stort ovenfra, "smækker" ned, hopper let tilbage og lander skråt */
+.stamp.is-waiting {
+  opacity: 0;
+}
+.stamp.is-stamped {
+  animation: stamp-in 0.6s cubic-bezier(0.2, 0.9, 0.3, 1) 0.5s backwards;
+} /* 0.5s = lander lidt efter billedet er faded ind */
+@keyframes stamp-in {
+  0% {
+    opacity: 0;
+    scale: 2.4;
+    rotate: -35deg;
+  }
+  60% {
+    opacity: 1;
+    scale: 0.9;
+    rotate: -10deg;
+  }
+  80% {
+    scale: 1.05;
+    rotate: -13deg;
+  }
+  100% {
+    opacity: 1;
+    scale: 1;
+    rotate: -12deg;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rotating-text__list {
+    animation: none;
+    transform: translateY(-75%);
+  } /* står stille på "Planter" */
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
